@@ -1,0 +1,4 @@
+# The party page is welcome in search. The shop is for the list only.
+User-agent: *
+Disallow: /shop.js
+Disallow: /img/shop/

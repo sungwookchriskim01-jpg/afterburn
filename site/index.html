@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>After Burn</title>
+<meta name="description" content="30 December 2026, Lion, Hannam. Come in Burns: the first 50 get a goodie bag.">
+<meta name="theme-color" content="#F0E8E2">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://afterburn.burnscorporeal.com/">
+<!-- What people see when the link is shared -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://afterburn.burnscorporeal.com/">
+<meta property="og:title" content="After Burn · 12.30 한남 라이온">
+<meta property="og:description" content="번즈 착용 시 선착순 50명 구디백 증정, @burnscorp 팔로우 시 굿즈 선물. 12월 30일 밤 9시부터 새벽 3시까지, 한남 라이온.">
+<meta property="og:image" content="https://afterburn.burnscorporeal.com/img/share.jpg?v=3">
+<meta property="og:image:alt" content="After Burn 포스터">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="image" href="img/title-s.webp" type="image/webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/title.webp" type="image/webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caprasimo&family=Hahmlet:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<!-- first visit in a session: a door to tap. The tap lights the fire and starts the music (browsers allow sound only after a tap) -->
+<script>try{var h=document.documentElement,l;try{l=JSON.parse(localStorage.getItem('afterburn-lang'))}catch(e){}h.setAttribute('data-gl',l==='ko'||l==='en'?l:(/^ko/i.test(navigator.language||'')?'ko':'en'));if(!sessionStorage.getItem('afterburn-lit'))h.classList.add('door')}catch(e){}</script>
+</head>
+<body data-step="arrive">
+
+<!-- The door: one tap and the fire goes up with the music -->
+<button class="gate" id="gate" type="button">
+  <img class="gate-logos" src="img/logos.webp" width="360" height="117" alt="">
+  <picture><source media="(max-width: 899px)" srcset="img/title-s.webp"><img class="gate-title" src="img/title.webp" width="1116" height="462" alt="After Burn"></picture>
+  <span class="gate-tap"><span lang="ko">파티 입장</span><span lang="en">Enter the party</span></span>
+</button>
+<script>(function(){var H=document.documentElement,g=document.getElementById('gate');g.addEventListener('click',function(){
+  try{sessionStorage.setItem('afterburn-lit','1')}catch(e){}
+  try{if(window.Sound&&Sound.enter)Sound.enter()}catch(e){}
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,fire=!calm&&window.Fire&&Fire.burnIn;
+  if(fire){H.classList.add('burn-in');Fire.burnIn();setTimeout(function(){H.classList.remove('burn-in','burn-drop')},6000)}
+  /* with fire, the flames climb over the door and it goes once they cover it; without, it fades */
+  H.classList.add(fire?'door-burn':'door-out');setTimeout(function(){H.classList.remove('door','door-out','door-burn');g.hidden=true},fire?900:450);
+},{once:true})})();</script>
+
+<!-- The little DJ deck: the music is on unless someone stops it -->
+<button class="deck" id="sound" type="button"><span class="vinyl" aria-hidden="true"></span><span class="deck-word"></span><i class="meter" aria-hidden="true"><b></b><b></b><b></b></i></button>
+
+<main class="poster" id="poster">
+
+  <button class="lang back" id="back" type="button" data-t="goBack"></button>
+  <div class="top-right">
+    <a class="ig" id="ig" data-l="brandInstagram" target="_blank" rel="noopener">
+      <span class="ig-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle class="dot" cx="17.3" cy="6.7" r="1.2"/></svg></span>
+      <span class="ig-say"><b data-t="igSay1"></b><span data-t="igSay2"></span></span>
+      <span class="ig-tag" aria-hidden="true" data-t="igTag"></span>
+    </a>
+    <button class="lang" id="lang" type="button" data-t="skip"></button>
+  </div>
+
+  <h1 class="lockup">
+    <picture><source media="(max-width: 899px)" srcset="img/title-s.webp"><img class="title" src="img/title.webp" width="1116" height="462" alt="After Burn" fetchpriority="high"></picture>
+    <img class="logos" src="img/logos.webp" width="360" height="117" alt="Burns Corporeal and 不眠遊戯ライオン">
+  </h1>
+  <p class="when"><span data-p="posterDate"></span><span data-p="posterHours"></span></p>
+
+  <div class="hosts" id="hosts">
+    <img class="ground" data-src="img/shadow.webp" width="780" height="174" alt="">
+    <img class="star s1" src="img/star.webp" width="115" height="183" alt="">
+    <img class="star s2" src="img/star.webp" width="115" height="183" alt="">
+    <img class="star s3" src="img/star.webp" width="115" height="183" alt="">
+    <canvas id="stage" role="img" aria-label="A pink flame and a blue lion sitting with their arms around each other"></canvas>
+    <p class="say" id="say" aria-hidden="true"></p>
+    <button class="host flame" type="button" data-host="flame"><span data-t="flameName"></span></button>
+    <button class="host lion" type="button" data-host="lion"><span data-t="lionName"></span></button>
+  </div>
+
+  <!-- 1. Arrival -->
+  <section class="panel arrive">
+    <dl class="info"><div><dt>Dress code</dt><dd data-t="infoDress"></dd></div><div><dt>Location</dt><dd data-t="infoWhere"></dd></div></dl>
+    <button class="ink-btn" id="go" type="button"><span data-t="getOnList"></span></button>
+    <p class="perk" data-t="perk"></p>
+    <p class="where"><a class="down" href="#below" data-t="toBelow"></a></p>
+  </section>
+
+  <!-- 2. Pick your host -->
+  <section class="panel pick" hidden>
+    <h2 data-t="pickTitle" tabindex="-1"></h2>
+  </section>
+
+  <!-- 3. Sign the ticket -->
+  <section class="panel sign" hidden>
+    <form class="ticket" id="form" novalidate>
+      <div class="ticket-head">
+        <h2 data-t="signTitle" tabindex="-1"></h2>
+        <button class="swap" id="swap" type="button" data-t="back"></button>
+      </div>
+      <div class="ticket-body">
+        <label class="line"><span data-t="name"></span><input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="24" aria-describedby="e-name"></label>
+        <p class="err" id="e-name"></p>
+        <label class="line"><span data-t="phone"></span><input id="f-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="20" aria-describedby="e-phone"></label>
+        <p class="err" id="e-phone"></p>
+        <label class="line"><span data-t="email"></span><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="80" aria-describedby="e-email"></label>
+        <p class="err" id="e-email"></p>
+        <label class="line"><span data-t="insta"></span><input id="f-ig" name="instagram" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="90" aria-describedby="e-ig"></label>
+        <p class="err" id="e-ig"></p>
+        <!-- Guests never see this one. Robots fill it in and give themselves away. -->
+        <div class="trap" aria-hidden="true"><input id="f-trap" name="favourite_stretch" type="text" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <div class="ticket-foot">
+        <div class="agree">
+          <label><input id="f-agree" type="checkbox" aria-describedby="e-agree"><i></i><span data-t="agree"></span></label>
+          <button type="button" id="more" aria-expanded="false" aria-controls="notice" data-t="agreeMore"></button>
+        </div>
+        <p class="err" id="e-agree"></p>
+        <p class="notice" id="notice" hidden></p>
+        <p class="with" data-t="perkSign"></p>
+        <button class="ink-btn" id="print" type="submit"><span data-t="print"></span></button>
+        <p class="err big" id="e-form" role="alert"></p>
+        <p class="test" data-t="testMode" hidden></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 4. The pass -->
+  <section class="panel pass" hidden>
+    <div class="feed"><img id="pass-img" alt=""></div>
+    <div class="after-print">
+      <h2 id="pass-title" tabindex="-1"></h2>
+      <p data-t="passHint"></p>
+      <button class="ink-btn" id="story" type="button"><span data-t="storyPost"></span></button>
+      <button class="quiet" id="save-ticket" type="button" data-t="saveTicket"></button>
+
+      <div class="code" data-code></div>
+      <button class="ink-btn blue" id="cal" type="button" aria-expanded="false" aria-controls="cal-list"><span data-t="calendar"></span></button>
+      <p class="cal-list" id="cal-list" hidden><a id="cal-g" target="_blank" rel="noopener" data-t="calGoogle"></a><a href="afterburn.ics" data-t="calApple"></a></p>
+      <p class="test" data-t="testMode" hidden></p>
+      <p class="follow" data-f="followPass"></p>
+      <p class="to-shop"><a class="down" href="#shop" data-t="toShop"></a></p>
+      <button class="quiet" id="reset" type="button" data-t="notYou"></button>
+    </div>
+  </section>
+</main>
+
+<div class="below" id="below">
+
+  <!-- Filled in by shop.js, which search engines are asked not to read -->
+  <section class="shop" id="shop" hidden></section>
+
+  <!-- Who's coming, in two teams. Filled in by board.js, hidden until the guest list answers -->
+  <section class="board" id="board" hidden>
+    <h2 data-t="boardTitle"></h2>
+    <div class="arena">
+      <i class="turf seam"></i><i class="turf lions"></i>
+      <button class="side flame" type="button" data-aria="flameCheerLabel"><canvas width="690" height="620" aria-hidden="true"></canvas></button>
+      <button class="side lion" type="button" data-aria="lionCheerLabel"><canvas width="690" height="620" aria-hidden="true"></canvas></button>
+      <p class="score flame"><span data-t="teamFire"></span><b>0</b></p>
+      <p class="score lion"><span data-t="teamLion"></span><b>0</b></p>
+      <p class="say flame" aria-hidden="true"></p><p class="say lion" aria-hidden="true"></p>
+    </div>
+    <div class="rosters"><div class="roster flame"><h3 data-t="teamFire"></h3><p class="lead flame"></p><ul class="tags flame"></ul></div><div class="roster lion"><h3 data-t="teamLion"></h3><p class="lead lion"></p><ul class="tags lion"></ul></div></div>
+    <button class="quiet" id="board-all" type="button" hidden></button>
+  </section>
+
+  <section class="free">
+    <div class="free-in">
+      <h2 data-t="freeTitle"></h2>
+      <!-- The goodie bag, drawn from the real pieces; what's inside stays a surprise -->
+      <button class="goodie" id="goodie" type="button" aria-label="">
+        <img class="g-star g-s1" src="img/star.webp" width="115" height="183" alt="">
+        <img class="g-star g-s2" src="img/star.webp" width="115" height="183" alt="">
+        <span class="g-in g-glove"><img src="img/goodie/glove.webp" width="360" height="544" alt="" loading="lazy"></span>
+        <span class="g-in g-pals"><img src="img/goodie/pals.webp" width="440" height="425" alt="" loading="lazy"></span>
+        <span class="g-in g-sock"><img src="img/goodie/sock.webp" width="380" height="434" alt="" loading="lazy"></span>
+        <img class="g-bag" src="img/goodie/tote.webp" width="720" height="741" alt="" loading="lazy">
+        <span class="g-hint" aria-hidden="true" data-t="bagTap"></span>
+    <span class="g-stamp"><span data-t="bagStamp"></span><b>50</b></span>
+      </button>
+      <div class="perks">
+        <article class="coupon bag">
+          <img class="dress-pals" src="img/goodie/pals-tee.webp" width="320" height="309" alt="" loading="lazy">
+          <div><p class="dress-tape" data-t="dressCode"></p><h3 data-t="bagTitle"></h3><p data-t="bagText"></p></div>
+        </article>
+        <article class="coupon gift">
+          <p class="stamp"><span data-t="giftStamp"></span><b data-t="giftBig"></b></p>
+          <div><h3 data-t="giftTitle"></h3><p data-t="giftText"></p></div>
+          <a class="ink-btn" data-l="brandInstagram" target="_blank" rel="noopener"><span data-t="follow"></span></a>
+        </article>
+      </div>
+    </div>
+    <div class="friend" id="bag-lion"><canvas id="peek" width="1000" height="760" aria-hidden="true"></canvas><p class="say" aria-hidden="true"></p></div>
+  </section>
+
+  <section class="lineup">
+    <h2 data-t="lineTitle"></h2>
+    <ul id="names"></ul>
+    <p class="unit"><span data-t="ignition"></span> <a data-l="ignitionInstagram" target="_blank" rel="noopener">@ignitionunit</a></p>
+  </section>
+
+  <section class="find">
+    <img class="sign-off" src="img/title.webp" width="1116" height="462" alt="" loading="lazy">
+    <h2 data-t="whereTitle"></h2>
+    <!-- The room, a strip of photos you swipe; it turns by itself until you touch it -->
+    <div class="reel-wrap">
+    <div class="reel" id="reel" tabindex="0">
+      <img src="img/venue/red.webp" width="1080" height="1440" alt="" loading="lazy" decoding="async">
+      <img src="img/venue/lion.webp" width="1080" height="1440" alt="" loading="lazy" decoding="async">
+      <img src="img/venue/booth.webp" width="2000" height="838" alt="" loading="lazy" decoding="async">
+      <img src="img/venue/blue.webp" width="1080" height="1440" alt="" loading="lazy" decoding="async">
+      <img src="img/venue/stools.webp" width="2000" height="1334" alt="" loading="lazy" decoding="async">
+      <img src="img/venue/bar.webp" width="2000" height="1334" alt="" loading="lazy" decoding="async">
+    </div>
+      <button class="reel-arrow prev" id="reel-prev" type="button" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="reel-arrow next" id="reel-next" type="button" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="reel-dots" id="reel-dots"></div>
+    <p class="big"><span data-p="venue"></span><span data-p="date"></span><span data-p="hours"></span></p>
+    <p class="addr" data-p="address"></p>
+    <p class="yes" data-t="whereText"></p>
+    <a class="ink-btn blue" data-l="mapLink" target="_blank" rel="noopener"><span data-t="map"></span></a>
+    <div class="taxi"><p><b data-t="taxi"></b><span id="ko-addr" lang="ko"></span></p><button type="button" id="copy-addr" data-t="copy"></button></div>
+    <footer>
+      <img src="img/logos.webp" width="360" height="117" alt="" loading="lazy">
+      <p class="follow" data-f="followFoot"></p>
+      <p data-t="credit"></p>
+    </footer>
+    <img class="crease" src="img/crease.webp" width="368" height="304" alt="" loading="lazy">
+  </section>
+</div>
+
+<!-- Stays within thumb reach once the first button has scrolled away -->
+<div class="stick" id="stick" inert><button class="ink-btn" type="button"><span data-t="getOnList"></span></button></div>
+
+<!-- The ticket as a picture, for browsers that only allow press and hold -->
+<!-- The Story film: a look at it, then share (or save, on a computer) and open Instagram -->
+<div class="hold" id="film" role="dialog" aria-modal="true" aria-labelledby="film-say" hidden>
+  <p id="film-say" role="status"></p>
+  <div class="film-view"><img id="film-img" alt=""><video id="film-video" muted loop playsinline autoplay hidden></video></div>
+  <button class="ink-btn" id="film-go" type="button"><span></span></button>
+  <a class="quiet" id="film-ig" data-t="storyOpen"></a>
+  <button class="quiet" id="film-close" type="button" data-t="close"></button>
+</div>
+<div class="hold" id="hold" role="dialog" aria-modal="true" hidden>
+  <p id="hold-say"></p>
+  <img id="hold-img" alt="">
+  <a class="quiet" id="hold-ig" href="instagram://story-camera" data-t="storyOpen" hidden></a>
+  <button class="quiet" id="hold-close" type="button" data-t="close"></button>
+</div>
+
+<script src="content.js"></script>
+<script src="hosts.js"></script>
+<script src="sound.js"></script>
+<script src="pass.js"></script>
+<script src="film.js"></script>
+<script src="board.js"></script>
+<script src="shop.js"></script>
+<script src="app.js"></script>
+<!-- Only needed after a tap, so this waits until the poster is up -->
+<script defer src="fire.js" fetchpriority="low"></script>
+</body>
+</html>

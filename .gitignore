@@ -1,0 +1,9 @@
+# Mac junk
+.DS_Store
+# Original photos, previews and drafts in the top folder stay on this computer only
+/*.jpeg
+/*.jpg
+/*.JPG
+previews/
+# Deploy notes, kept on this computer only
+배포-안내서.md

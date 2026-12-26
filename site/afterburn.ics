@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Burns Corporeal//After Burn//EN
+BEGIN:VEVENT
+UID:afterburn-20261230@burnscorporeal.com
+DTSTAMP:20261217T000000Z
+DTSTART:20261230T120000Z
+DTEND:20261230T180000Z
+SUMMARY:After Burn
+LOCATION:Lion\, 4F\, 631-5\, Hannam-dong\, Yongsan-gu\, Seoul
+DESCRIPTION:Your pass: https://afterburn.burnscorporeal.com
+END:VEVENT
+END:VCALENDAR
